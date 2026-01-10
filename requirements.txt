@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pydantic
+pandas
+cryptography
+python-dotenv
+matplotlib
+seaborn
+plotly
+pytest
