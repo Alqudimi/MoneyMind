@@ -1,7 +1,7 @@
 import uuid
-from smart_finance_manager.data.database import DatabaseManager
-from smart_finance_manager.services.finance_service import FinanceService
-from smart_finance_manager.core.models import WalletType, Category, BudgetPeriod
+from data.database import DatabaseManager
+from services.finance_service import FinanceService
+from core.models import WalletType, Category, BudgetPeriod
 from datetime import datetime
 
 def test_workflow():

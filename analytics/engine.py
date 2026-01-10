@@ -1,6 +1,6 @@
 import pandas as pd
 from typing import List, Dict
-from smart_finance_manager.core.models import Transaction, TransactionType, Category
+from core.models import Transaction, TransactionType, Category
 from datetime import datetime, timedelta
 
 class AnalyticsEngine:

@@ -1,14 +1,14 @@
 from typing import List, Dict, Optional
-from smart_finance_manager.core.models import (
+from core.models import (
     Transaction, TransactionType, Category, Debt, Budget, 
     FinancialGoal, Asset, AssetType, Wallet, WalletType, BudgetPeriod,
     RecurringTransaction, RecurrenceInterval, WalletTransfer, AuditLog
 )
-from smart_finance_manager.data.database import DatabaseManager
-from smart_finance_manager.services.advanced_services import CurrencyService, ReportingService, TaxService, DataExportService
-from smart_finance_manager.services.automation_service import AutomationService
-from smart_finance_manager.ai.classifier import SmartClassifier
-from smart_finance_manager.utils.logger import logger
+from data.database import DatabaseManager
+from services.advanced_services import CurrencyService, ReportingService, TaxService, DataExportService
+from services.automation_service import AutomationService
+from ai.classifier import SmartClassifier
+from utils.logger import logger
 from datetime import datetime
 import uuid
 

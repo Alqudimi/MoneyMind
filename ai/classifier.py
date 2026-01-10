@@ -1,6 +1,6 @@
 import re
 from typing import Dict
-from smart_finance_manager.core.models import Category
+from core.models import Category
 
 class SmartClassifier:
     """

@@ -1,7 +1,7 @@
 import shutil
 import os
 from datetime import datetime
-from smart_finance_manager.utils.logger import logger
+from utils.logger import logger
 
 class BackupManager:
     def __init__(self, db_path: str = "finance.db", backup_dir: str = "backups"):

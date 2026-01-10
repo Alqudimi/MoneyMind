@@ -3,7 +3,7 @@ import pandas as pd
 from typing import Dict, List
 from datetime import datetime
 from fpdf import FPDF
-from smart_finance_manager.core.models import Transaction, TransactionType
+from core.models import Transaction, TransactionType
 
 class CurrencyService:
     """خدمة للتعامل مع العملات وأسعار الصرف"""

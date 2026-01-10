@@ -1,8 +1,8 @@
 from openai import OpenAI
 from typing import List, Dict
 import json
-from smart_finance_manager.core.models import Transaction
-from smart_finance_manager.utils.logger import logger
+from core.models import Transaction
+from utils.logger import logger
 
 class FinancialQueryService:
     """

@@ -1,14 +1,14 @@
 import sqlite3
 import json
 from typing import List, Optional
-from smart_finance_manager.core.models import (
+from core.models import (
     Transaction, TransactionType, Category, Debt, Budget, 
     FinancialGoal, Asset, Wallet, WalletType, BudgetPeriod, AssetType,
     RecurringTransaction, RecurrenceInterval, WalletTransfer, AuditLog,
     AutomationRule, RuleCondition, RuleAction, AssetPriceHistory
 )
-from smart_finance_manager.security.encryption import EncryptionManager
-from smart_finance_manager.utils.logger import logger
+from security.encryption import EncryptionManager
+from utils.logger import logger
 from datetime import datetime
 import uuid
 
@@ -295,7 +295,7 @@ class DatabaseManager:
                   g.deadline.isoformat() if g.deadline else None))
             conn.commit()
 
-    def get_goals(self) -> List[FinancialGoal]:
+    def get_all_goals(self) -> List[FinancialGoal]:
         goals = []
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
@@ -310,6 +310,14 @@ class DatabaseManager:
                     deadline=datetime.fromisoformat(row[4]) if row[4] else None
                 ))
         return goals
+
+    def update_goal(self, g: FinancialGoal):
+        with sqlite3.connect(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute('''
+                UPDATE goals SET current_amount = ? WHERE id = ?
+            ''', (g.current_amount, str(g.id)))
+            conn.commit()
 
     def add_asset(self, a: Asset):
         with sqlite3.connect(self.db_path) as conn:

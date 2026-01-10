@@ -1,11 +1,11 @@
 import uuid
 from typing import List
-from smart_finance_manager.core.models import (
+from core.models import (
     AutomationRule, RuleCondition, RuleAction, Transaction, 
     TransactionType, Category, AuditLog
 )
-from smart_finance_manager.data.database import DatabaseManager
-from smart_finance_manager.utils.logger import logger
+from data.database import DatabaseManager
+from utils.logger import logger
 
 class AutomationService:
     """خدمة أتمتة العمليات المالية بناءً على قواعد ذكية"""
@@ -41,12 +41,12 @@ class AutomationService:
         elif condition == RuleCondition.CATEGORY_SPENDING_EXCEEDS:
             if not isinstance(context, Transaction): return False
             # Need to check total spending in this category for the current month
-            from smart_finance_manager.analytics.engine import AnalyticsEngine
+            from analytics.engine import AnalyticsEngine
             analytics = AnalyticsEngine(self.db_manager.get_all_transactions())
             spending = analytics.get_spending_by_category().get(context.category.value, 0)
             return spending > value
         elif condition == RuleCondition.SAVINGS_RATE_BELOW:
-            from smart_finance_manager.analytics.engine import AnalyticsEngine
+            from analytics.engine import AnalyticsEngine
             analytics = AnalyticsEngine(self.db_manager.get_all_transactions())
             return analytics.get_savings_rate() < value
         return False
